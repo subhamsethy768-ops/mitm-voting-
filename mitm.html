@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MITM COLLGE VOTING</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#1e3c72,#2a5298);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .container{
+            width:900px;
+            background:#fff;
+            border-radius:15px;
+            padding:30px;
+            box-shadow:0 10px 25px rgba(0,0,0,.3);
+        }
+
+        h1{
+            text-align:center;
+            color:#1e3c72;
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#666;
+            margin-bottom:30px;
+        }
+
+        .candidates{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            border:2px solid #ddd;
+            border-radius:12px;
+            padding:20px;
+            text-align:center;
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+            border-color:#1e3c72;
+        }
+
+        .avatar{
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            background:#1e3c72;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:35px;
+            margin:auto;
+            margin-bottom:15px;
+        }
+
+        h2{
+            color:#222;
+            margin-bottom:5px;
+        }
+
+        p{
+            color:#666;
+            margin-bottom:15px;
+        }
+
+        button{
+            background:#1e3c72;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:16px;
+            transition:.3s;
+        }
+
+        button:hover{
+            background:#16325d;
+        }
+
+        .votes{
+            margin-top:15px;
+            font-weight:bold;
+            color:#1e3c72;
+        }
+
+        .result{
+            margin-top:35px;
+            text-align:center;
+            padding:20px;
+            background:#f3f6fb;
+            border-radius:10px;
+        }
+
+        #winner{
+            color:green;
+            font-size:22px;
+            margin-top:10px;
+        }
+
+        @media(max-width:700px){
+            .container{
+                width:100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🏛 MITM COLLGE OF VOTING</h1>
+    <div class="subtitle">
+        Student Council President Voting
+    </div>
+
+    <div class="candidates">
+
+        <div class="card">
+            <div class="avatar">B</div>
+            <h2>BINAYA MAHARANA</h2>
+            <p>Candidate 1</p>
+
+            <button onclick="vote(0)">
+                Vote
+            </button>
+
+            <div class="votes">
+                Votes :
+                <span id="vote0">0</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="avatar">A</div>
+            <h2>ASHUTOSH BISWAL</h2>
+            <p>Candidate 2</p>
+
+            <button onclick="vote(1)">
+                Vote
+            </button>
+
+            <div class="votes">
+                Votes :
+                <span id="vote1">0</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="avatar">B</div>
+            <h2>BIBHUTI GOCHI</h2>
+            <p>Candidate 3</p>
+
+            <button onclick="vote(2)">
+                Vote
+            </button>
+
+            <div class="votes">
+                Votes :
+                <span id="vote2">0</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="result">
+
+        <button onclick="showWinner()">
+            Show Result
+        </button>
+
+        <div id="winner"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+let candidates=[
+{
+name:"BINAYA MAHARANA",
+votes:0
+},
+{
+name:"ASHUTOSH BISWAL",
+votes:0
+},
+{
+name:"BIBHUTI GOCHI",
+votes:0
+}
+];
+
+function vote(index){
+
+if(localStorage.getItem("voted")){
+
+alert("You have already voted!");
+
+return;
+
+}
+
+candidates[index].votes++;
+
+document.getElementById("vote"+index).innerHTML=candidates[index].votes;
+
+localStorage.setItem("voted","yes");
+
+alert("Your vote has been recorded.");
+
+}
+
+function showWinner(){
+
+let winner=candidates[10];
+
+for(let i=1;i<candidates.length;i++){
+
+if(candidates[i].votes>winner.votes){
+
+winner=candidates[i];
+
+}
+
+}
+
+document.getElementById("winner").innerHTML=
+"🏆 Winner : <b>"+winner.name+
+"</b><br>Total Votes : "+winner.votes;
+
+}
+
+</script>
+
+</body>
+</html>
